@@ -1,0 +1,12 @@
+[project]
+name = "facttwatter"
+version = "0.1.0"
+description = "AI-based X client for posting various info."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "stdlib-api-clients",
+]
+
+[tool.uv.sources]
+stdlib-api-clients = { git = "https://codeberg.org/KhazAkar/stdlib_api_clients.git" }
