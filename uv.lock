@@ -15,5 +15,5 @@ requires-dist = [{ name = "stdlib-api-clients", git = "https://codeberg.org/Khaz
 
 [[package]]
 name = "stdlib-api-clients"
-version = "0.1.1"
-source = { git = "https://codeberg.org/KhazAkar/stdlib_api_clients.git#58958f9f6c8e583300edb4948a8575652e0e08cf" }
+version = "0.2.3"
+source = { git = "https://codeberg.org/KhazAkar/stdlib_api_clients.git#c49e50659046371f83fe86a2af26d8afdbf18c29" }
