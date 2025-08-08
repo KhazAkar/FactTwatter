@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 def post_tweet_thread():
     global ai_client, x_client
     chat_completion_params = ChatCompletionParameters(
-        model="meta-llama/llama-4-scout-17b-16e-instruct",
+        model="openai/gpt-oss-20b",
         messages=[
             Message(role="user", content="Podaj 3 fakty/ciekawostki."),
             Message(
@@ -31,7 +31,7 @@ def post_tweet_thread():
                 🇵🇱: Warszawa ma największą liczbę mostów w Europie!\n💻: Python został stworzony przez Guido van Rossuma w... garażu!\n🌍: Rzymianie używali betonu już około... II wieku pne!\n#ulicaAlejaJanaPawłaII #Python #Rzymianie
                 Przyklad2:
                 🇵🇱: Polska ma najdłuższą linię brzegową spośród krajów śródlądowych Europy!\n💻: W Polsce powstał pierwszy polski język programowania "Cobol" już w latach 60-tych XX wieku!\n🌍: Ukraina jest jedynym krajem, który zmienił kolor swojej flagi z niebiesko-żółtego na żółto-niebieski po rewolucji w 2004 roku!\n#PolskaNadMorzem #ProgramowaniePL #Ukraina
-                Ważne: 50 znaków na ciekawostkę. BEZWZGLĘDNY LIMIT.
+                Ważne: 70 znaków na ciekawostkę. BEZWZGLĘDNY LIMIT.
                 """,
             ),
         ],
