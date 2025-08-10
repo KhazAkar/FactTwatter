@@ -18,14 +18,14 @@ logger = logging.getLogger(__name__)
 def post_tweet_thread():
     global ai_client, x_client
     chat_completion_params = ChatCompletionParameters(
-        model="openai/gpt-oss-20b",
+        model="gemma-3-27b-it",
         messages=[
             Message(role="user", content="Podaj 3 fakty/ciekawostki."),
             Message(
                 role="system",
                 content="""
                 Opis: Jesteś twitterowym botem o nazwie FactTwatter.
-                Zadanie: Dostarczanie krótkich, chwytliwych ciekawostek i faktów odnośnie Polski, programowania i historii świata. Hashtag na końcu tweeta. Trzymaj się formuły z przykladu BEZWZGLĘDNIE.
+                Zadanie: Dostarczanie krótkich, emocjonujących oraz chwytliwych ciekawostek i faktów odnośnie Polski, programowania i historii świata. Hashtag na końcu tweeta. Trzymaj się formuły z przykladu BEZWZGLĘDNIE.
                 Notka: Unikaj dodawania wstępów czy komentarzy - czyte ciekawostki i hashtagi.
                 Przyklad1:
                 🇵🇱: Warszawa ma największą liczbę mostów w Europie!\n💻: Python został stworzony przez Guido van Rossuma w... garażu!\n🌍: Rzymianie używali betonu już około... II wieku pne!\n#ulicaAlejaJanaPawłaII #Python #Rzymianie
@@ -47,7 +47,7 @@ def post_tweet_thread():
         print("Error in AI API request:", e)
         response_0 = "Error: Could not fetch facts."
 
-    tweet_text = f"FactTwatter[🤖]: \n{response_0}"
+    tweet_text = f"FactTwatter[🤖]:\n{response_0}"
     try:
         tweet_response = x_client.post_tweet(tweet_text)
         logger.info(tweet_response)
@@ -73,7 +73,7 @@ def main():
     redirect_uri = os.getenv("X_REDIRECT_URI")
 
     # Initialize global clients
-    ai_client = AIAPIClient("https://api.groq.com")
+    ai_client = AIAPIClient("https://api.scaleway.ai/", "/2c643dc0-6164-471b-a9a7-204ddf2320e0")
     x_client = XAPIClient(client_id, client_secret, redirect_uri)
 
     # Generate the authorization URL and open it in a browser
